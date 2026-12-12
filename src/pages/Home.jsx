@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowUp,
-  ArrowRight,
   BrainCircuit,
   ChevronDown,
+  ClipboardPenLine,
   Eye,
+  FileText,
   GitBranch,
   Layers3,
   Network,
+  Send,
   Sparkles,
 } from "lucide-react";
 import { Button, Disclaimer, Eyebrow } from "../components/Site";
@@ -295,34 +297,39 @@ function Analyzer() {
     }
   };
   return (
-    <section id="analyzer" className="bg-[#0c121b] py-16 sm:py-20">
+    <section id="analyzer" className="bg-[#0c121b] py-8 sm:py-10 lg:flex lg:min-h-[calc(100dvh-68px)] lg:flex-col lg:justify-center">
       <div className="mx-auto w-[min(1120px,calc(100%-2rem))]">
-        <div className="mx-auto max-w-3xl text-left">
-          <h2 className="text-4xl font-semibold tracking-[-.06em] text-slate-100 sm:text-5xl">
+        <div className="flex flex-col gap-3 text-left lg:flex-row lg:items-end lg:justify-between">
+          <div>
+          <h2 className="section-title">
             Try MindLens AI
           </h2>
-          <p className="mt-5 text-base text-slate-400 sm:text-lg">
+          <p className="mt-3 text-sm text-slate-400 sm:text-base">
             Enter any caption below to see how our research-backed model
             interprets context.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          </div>
+          <div className="flex flex-wrap gap-2 lg:justify-end">
             <Capability icon={Sparkles}>Research model</Capability>
             <Capability icon={Network}>Context-aware analysis</Capability>
             <Capability icon={Eye}>Explainable output</Capability>
           </div>
         </div>
-        <div className="mt-10 rounded-xl border border-slate-700 bg-[#151d29] p-4 sm:p-5">
-          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="m-0 text-sm font-semibold text-slate-100">
-              Try sample examples:
+        <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="relative overflow-hidden rounded-xl border border-slate-700 bg-[#151d29] p-4 shadow-[0_12px_36px_rgba(0,0,0,.16)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-300/70 to-transparent" />
+          <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="m-0 flex items-center gap-2 text-base font-semibold text-slate-100">
+              <FileText size={18} className="text-teal-300" aria-hidden="true" />
+              Sample captions
             </h3>
 
             <span className="w-fit rounded-full border border-slate-600 px-3 py-1 text-[10px] font-medium text-slate-300">
-              Research-backed examples
+              Click to load
             </span>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-2">
             {examples.map(([tag, sample, tone]) => (
               <button
                 key={sample}
@@ -331,10 +338,10 @@ function Analyzer() {
                   setResult(null);
                   setError("");
                 }}
-                className="min-h-[100px] rounded-lg border border-slate-700 bg-[#0c121b] p-4 text-left transition hover:-translate-y-0.5 hover:border-teal-400/70"
+                className="group min-h-[82px] rounded-lg border border-slate-700 bg-[#0c121b] px-3.5 py-2.5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-teal-400/70 hover:bg-[#10201f] hover:shadow-[0_8px_18px_rgba(20,184,166,.08)]"
               >
                 <span
-                  className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                  className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                     tone === "safe"
                       ? "bg-teal-400 text-slate-950"
                       : "bg-red-500 text-white"
@@ -343,28 +350,30 @@ function Analyzer() {
                   {tag}
                 </span>
 
-                <p className="mt-2.5 text-xs leading-5 text-slate-300">
+                <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-slate-400 transition group-hover:text-slate-200">
                   {sample}
                 </p>
               </button>
             ))}
           </div>
         </div>
-        <div className="mt-8 rounded-xl border border-slate-700 bg-[#151d29] p-5 sm:p-7">
+        <div className="relative overflow-hidden rounded-xl border border-teal-400/30 bg-[#10201f] p-4 shadow-[0_12px_36px_rgba(20,184,166,.08)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-300/80 to-transparent" />
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-slate-100">
+            <label className="flex items-center gap-2 text-base font-semibold text-slate-100">
+              <ClipboardPenLine size={18} className="text-teal-300" aria-hidden="true" />
               Enter text to analyze
             </label>
-            <span className="text-xs text-slate-400">{text.length} / 500</span>
+            <span className="text-sm text-slate-400">{text.length} / 500</span>
           </div>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
             placeholder="Type or paste a caption here..."
-            className="mt-3 min-h-[90px] w-full resize-y rounded-lg border border-slate-700 bg-[#0c121b] p-3 text-sm leading-6 text-slate-100 outline-none placeholder:text-slate-500 focus:border-teal-400"
+            className="mt-3 min-h-[116px] w-full resize-y rounded-lg border border-slate-700 bg-[#0c121b] p-3 text-base leading-6 text-slate-100 outline-none placeholder:text-slate-500 focus:border-teal-400"
           />
-          <div className="mt-4 flex flex-wrap justify-end gap-3">
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
             <Button
               secondary
               onClick={() => {
@@ -376,12 +385,14 @@ function Analyzer() {
               Clear
             </Button>
             <Button onClick={run} disabled={loading}>
+              <Send size={14} aria-hidden="true" />
               {loading ? "Analyzing…" : "Analyze caption"}
             </Button>
           </div>
           {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
-          {result && <Results result={result} />}
         </div>
+        </div>
+        {result && <Results result={result} />}
       </div>
       <Disclaimer />
     </section>
@@ -408,7 +419,7 @@ export default function Home() {
           src="/mindlens_ai.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[min(980px,150vw)] max-w-none -translate-x-1/2 -translate-y-1/2 select-none opacity-[.12] drop-shadow-[0_0_26px_rgba(45,212,191,.7)] sm:w-[min(1080px,105vw)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[min(980px,150vw)] max-w-none -translate-x-1/2 -translate-y-1/2 select-none opacity-[.25] drop-shadow-[0_0_26px_rgba(45,212,191,.7)] sm:w-[min(1080px,105vw)]"
         />
         <div className="relative z-10 mx-auto max-w-4xl">
           <h1 className="mx-auto max-w-3xl text-[clamp(2.7rem,7vw,5.6rem)] font-medium leading-[.98] tracking-[-.07em] text-white">
@@ -442,24 +453,6 @@ export default function Home() {
           Scroll to explore
           <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
         </button>
-        {/* <div className="hidden relative overflow-hidden border-y border-slate-700 py-5 sm:py-7">
-          <div className="flex items-center justify-between">
-            <span className="label">Architecture / 04 layers</span>
-            <span className="text-[10px] text-teal-300">RESEARCH FIGURE</span>
-          </div>
-          <div className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stages.slice(1, 5).map(([number, name, detail], index) => (
-              <div className="relative border border-slate-700 bg-[#101a29] p-3 transition hover:-translate-y-1 hover:border-teal-400/70" key={name}>
-                <span className="text-[10px] text-teal-300">{number}</span>
-                <strong className="mt-5 block text-xs font-medium text-slate-100">{name}</strong>
-                <span className="mt-2 block text-[10px] leading-4 text-slate-500">{detail}</span>
-                {index < 3 && <ArrowRight size={15} className="absolute -right-3 top-1/2 z-10 hidden text-teal-300 sm:block" aria-hidden="true" />}
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex items-center gap-3 text-[10px] uppercase tracking-[.14em] text-slate-500"><span className="h-px flex-1 bg-teal-400/40" /><span>caption → representation → decision</span><span className="h-px flex-1 bg-teal-400/40" /></div>
-          <div className="mt-5 grid grid-cols-3 gap-3 border-t border-slate-800 pt-4 text-[10px] text-slate-500"><span><b className="block text-slate-200">768</b>hidden dimensions</span><span><b className="block text-slate-200">BiGRU</b>sequence layer</span><span><b className="block text-slate-200">XAI</b>token insights</span></div>
-        </div> */}
       </section>
       <section id="approach" className="scroll-mt-[68px] border-y border-slate-800 bg-[#091514] py-5">
         <div className="mx-auto grid w-[min(1180px,calc(100%-2rem))] gap-3 text-xs text-slate-400 sm:grid-cols-5">

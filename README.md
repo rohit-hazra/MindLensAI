@@ -41,13 +41,28 @@ FastAPI ML service — RoBERTa → BiGRU → Context Attention → Classifier
 
 ## Quick start
 
-### 1. Install the JavaScript dependencies
+### 1. Restore the trained ML model
+
+The source-code package does not include the large trained-model files. Before starting the ML service, restore the `saved_model` folder by following [Prepare the model in Google Colab](#prepare-the-model-in-google-colab).
+
+After extracting the downloaded model archive, the project must contain this exact structure:
+
+```text
+ml_service/
+└── saved_model/
+    ├── classifier_weights.pt
+    └── tokenizer/
+        ├── tokenizer.json
+        └── tokenizer_config.json
+```
+
+### 2. Install the JavaScript dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Start the web app and API
+### 3. Start the web app and API
 
 ```bash
 npm run dev
@@ -60,7 +75,7 @@ This starts:
 | React client | `http://localhost:5173` |
 | Express API | `http://localhost:5000` |
 
-### 3. Start the ML service in another terminal
+### 4. Start the ML service in another terminal
 
 ```powershell
 cd ml_service
@@ -71,6 +86,10 @@ uvicorn app:app --reload --port 8000
 ```
 
 On macOS or Linux, activate the environment with `source venv/bin/activate` instead.
+
+### 5. Confirm that everything is running
+
+Open `http://localhost:5173` in a browser. You can also confirm that the model loaded successfully at `http://127.0.0.1:8000/health`. The response should show `"modelLoaded": true`.
 
 ## Model artifacts
 
@@ -84,7 +103,34 @@ ml_service/saved_model/
     └── tokenizer_config.json
 ```
 
-These artifacts are intentionally excluded from Git because they are large supplied model files. Place them in the structure above before starting the ML service. Check its readiness at `http://127.0.0.1:8000/health`.
+These artifacts are intentionally excluded from Git because they are large supplied model files. They must be restored in the structure above before starting the ML service.
+
+## Prepare the model in Google Colab
+
+Use these steps when you receive this project as a source-only folder, or when the `ml_service/saved_model` directory is missing.
+
+1. Open [Google Colab](https://colab.research.google.com/) and upload `Context_Aware_Explainable_Suicidal_Ideation_Detection.ipynb` from the project root.
+2. In Colab, select **Runtime → Run all** and allow the notebook to install its Python dependencies, download the dataset and base model, and train the model. A GPU runtime is recommended.
+3. After the notebook workflow finishes, download the generated ZIP archive that contains the trained `saved_model` folder.
+4. Extract that ZIP archive into `ml_service/` in this project. Do not create an extra nested directory.
+5. Verify that `ml_service/saved_model/classifier_weights.pt` exists before starting the ML service.
+
+The final layout must be:
+
+```text
+MindLens-AI/
+└── ml_service/
+    └── saved_model/
+        ├── classifier_weights.pt
+        └── tokenizer/
+            ├── tokenizer.json
+            └── tokenizer_config.json
+```
+
+> [!NOTE]
+> Training can take time and needs internet access because the notebook downloads its dataset and pretrained base model. The trained checkpoint is required for predictions; without it, the ML service correctly reports that the model cannot load.
+
+
 
 ## Configuration
 

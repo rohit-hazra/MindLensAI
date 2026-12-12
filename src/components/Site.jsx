@@ -18,7 +18,6 @@ export function Brand() {
       className="flex items-center gap-2.5 text-sm font-semibold tracking-[-.03em] text-white no-underline"
     >
       <img
-        // src="/MindLensAI_Logo.png"
         src="/Logo.png"
         alt=""
         className="size-9 rounded-md object-cover"
